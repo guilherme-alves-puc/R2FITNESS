@@ -35,7 +35,7 @@ const waIcon =
 ---
 
 <Base>
-  <a class="skip" href="#academia">Pular para o conteúdo</a>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="nav">
     <a class="nav__logo" href="#topo" aria-label={`${site.name}: voltar ao início`}><Logo /></a>
@@ -60,10 +60,10 @@ const waIcon =
     </div>
   </dialog>
 
-  <main>
+  <main id="conteudo">
     <section class="hero" id="topo">
       <div class="hero__media">
-        <Photo name="hero" alt="Salão da R2 Fitness: teto vermelho riscado por linhas de LED, equipamentos vermelhos e alunos treinando" eager />
+        <Photo name="hero" alt="Salão da R2 Fitness: teto vermelho riscado por linhas de LED, equipamentos vermelhos e alunos treinando" sizes="(min-width: 56rem) 64vw, 100vw" eager />
       </div>
       <div class="hero__content wrap">
         <p class="hero__eyebrow">R2 Fitness • Pedra de Guaratiba</p>
@@ -102,34 +102,33 @@ const waIcon =
     <section class="estrutura section" id="estrutura">
       <div class="wrap">
         <h2 class="rise">Um espaço feito para sua evolução.</h2>
-        <div class="estrutura__grid">
-          <figure>
-            <div class="frame" style="--ar:5/3">
-              <Photo
-                name="estrutura"
-                alt="Letreiro octogonal da R2 Fitness aceso na parede, sob luminárias de LED em forma de octógono"
-                sizes="(min-width: 56rem) 40vw, 100vw"
-              />
-            </div>
-            <figcaption>O octógono da marca, no teto e na parede.</figcaption>
-          </figure>
-          <div class="estrutura__text">
-            <p>A luz geométrica, o vermelho dos equipamentos, o ritmo de quem treina: a R2 tem uma cara só dela.</p>
-            <a class="link" href={whatsapp()} target="_blank" rel="noopener">Quero conhecer a R2</a>
-          </div>
+        <div class="frame" style="--ar:1/1">
+          <Photo
+            name="estrutura"
+            alt="Máquinas vermelhas e pretas com anilhas, alinhadas ao longo do salão da R2 Fitness"
+            sizes="(min-width: 56rem) 44vw, (min-width: 36rem) 34rem, 100vw"
+          />
+        </div>
+        <div class="estrutura__text">
+          <p>
+            A experiência R2 vai além dos equipamentos. É a combinação de estrutura, atmosfera e energia que transforma
+            cada treino em parte da sua evolução. Um espaço para manter o foco, construir consistência e chegar mais
+            longe, no seu ritmo.
+          </p>
+          <a class="link" href={whatsapp()} target="_blank" rel="noopener">Quero conhecer a R2</a>
         </div>
       </div>
     </section>
 
     <section class="treinos section" id="treinos">
       <div class="wrap">
-        <h2 class="rise">Seu objetivo. Seu ritmo. Sua evolução.</h2>
+        <h2 class="rise"><span>Seu objetivo.</span> <span>Seu ritmo.</span> <span>Sua evolução.</span></h2>
         <div class="treinos__grid">
           {
             treinos.map((item) => (
               <article>
                 <div class="frame" style="--ar:4/5">
-                  <Photo name={item.photo} alt={item.alt} sizes="(min-width: 900px) 30vw, 100vw" />
+                  <Photo name={item.photo} alt={item.alt} sizes="(min-width: 48rem) 34vw, 100vw" />
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
@@ -143,7 +142,7 @@ const waIcon =
       </div>
     </section>
 
-    <section class="niveis" id="niveis">
+    <section class="niveis">
       <div class="niveis__content">
         <h2 class="rise">Independente de onde você começa.</h2>
         <p>
@@ -156,7 +155,7 @@ const waIcon =
         <Photo
           name="niveis"
           alt="Aluna de cabelos grisalhos treinando na polia alta da R2 Fitness, com outros alunos ao fundo"
-          sizes="(min-width: 56rem) 42vw, 100vw"
+          sizes="(min-width: 56rem) 47vw, 100vw"
         />
       </div>
     </section>
@@ -167,7 +166,7 @@ const waIcon =
           <Photo
             name="comunidade"
             alt="Duas pessoas sorrindo, de camisa da R2 Fitness, em frente aos equipamentos da academia"
-            sizes="(min-width: 56rem) 44vw, 100vw"
+            sizes="(min-width: 56rem) 49vw, 100vw"
           />
         </div>
         <div class="resultados__text">
@@ -261,8 +260,7 @@ const waIcon =
   </footer>
 
   <a class="wa-float" href={whatsapp()} target="_blank" rel="noopener" aria-label="Falar com a R2 no WhatsApp">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d={waIcon}></path></svg>
-    <span>WhatsApp</span>
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d={waIcon}></path></svg>
   </a>
 
   <script>
@@ -279,6 +277,11 @@ const waIcon =
     menu.addEventListener('click', (event) => {
       if ((event.target as Element).closest('a')) menu.close();
     });
+
+    // O botão fixo sai de cena quando a chamada final (que já é um botão de WhatsApp) entra, e não volta no rodapé.
+    new IntersectionObserver(([entry]) => root.classList.toggle('at-end', entry.isIntersecting), {
+      rootMargin: '100000px 0px -35% 0px',
+    }).observe(document.querySelector('.final')!);
 
     // Marca no menu a seção que está no meio da tela.
     const links = document.querySelectorAll<HTMLAnchorElement>('.nav__links a');

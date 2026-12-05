@@ -7,7 +7,8 @@
   --steel: #a5a7ab;
   --line: rgb(244 244 244 / 0.14);
 
-  --gutter: clamp(1.25rem, 4vw, 4rem);
+  /* Com o celular deitado, a margem nunca fica menor que o recorte da tela (notch). */
+  --gutter: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
   /* Margem lateral do conteúdo, para o que sangra até a borda alinhar com o .wrap em telas largas. */
   --edge: max(var(--gutter), (100vw - 90rem) / 2);
   --section: clamp(5rem, 11vw, 10rem);
@@ -26,6 +27,7 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
@@ -57,6 +59,12 @@ figure {
 
 a {
   color: inherit;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(215 25 32 / 0.3);
 }
 
 address {
@@ -151,9 +159,12 @@ h3 {
 }
 
 /* O recorte esconde contorno externo: o foco vai para dentro do botão. */
-.btn:focus-visible,
-.wa-float:focus-visible {
+.btn:focus-visible {
   outline-offset: -5px;
+}
+
+.wa-float:focus-visible {
+  outline-offset: -9px;
 }
 
 .btn--lg {
@@ -198,13 +209,19 @@ h3 {
     padding 0.4s var(--ease);
 }
 
+/* O desfoque impede que o texto da página apareça por trás da barra. */
 .scrolled .nav {
-  padding-block: 0.7rem;
-  background: rgb(9 9 11 / 0.94);
+  padding-block: 0.5rem;
+  background: rgb(9 9 11 / 0.9);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border-color: var(--line);
 }
 
 .nav__logo {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
   text-decoration: none;
 }
 
@@ -229,7 +246,7 @@ h3 {
 
 .nav__links a {
   position: relative;
-  padding-block: 0.5rem;
+  padding-block: 0.75rem;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -238,7 +255,7 @@ h3 {
 .nav__links a::after {
   content: '';
   position: absolute;
-  inset: auto 0 0;
+  inset: auto 0 0.3rem;
   height: 2px;
   background: var(--red);
   scale: 0 1;
@@ -258,6 +275,7 @@ h3 {
 }
 
 .nav__toggle {
+  min-height: 2.75rem;
   padding: 0.6rem 0;
   border: 0;
   background: none;
@@ -290,12 +308,13 @@ h3 {
   height: 100%;
   max-height: none;
   margin: 0;
-  padding: 1.25rem var(--gutter) 2rem;
+  padding: 1.25rem var(--gutter) max(2rem, env(safe-area-inset-bottom));
   border: 0;
   background: var(--black);
   color: var(--white);
   flex-direction: column;
   gap: 2rem;
+  overscroll-behavior: contain;
 }
 
 .menu[open] {
@@ -321,7 +340,7 @@ h3 {
 .menu nav a {
   padding-block: 0.12em;
   border-bottom: 1px solid var(--line);
-  font: 800 clamp(2.75rem, 13vw, 4.5rem) / 1.05 var(--font-display);
+  font: 800 clamp(2rem, min(13vw, 12vh), 4.5rem) / 1.05 var(--font-display);
   text-transform: uppercase;
   text-decoration: none;
 }
@@ -359,8 +378,10 @@ h3 {
   transition: scale 1s var(--ease);
 }
 
-.frame:hover img {
-  scale: 1.05;
+@media (hover: hover) {
+  .frame:hover img {
+    scale: 1.05;
+  }
 }
 
 /* Vaga sem foto: mostra o nome do arquivo que falta em src/assets/photos. */
@@ -421,7 +442,7 @@ h3 {
 }
 
 .hero__content {
-  padding-block: 7rem clamp(2.5rem, 7vh, 5rem);
+  padding-block: clamp(5rem, 13vh, 7rem) clamp(2rem, 6vh, 5rem);
 }
 
 .hero__eyebrow {
@@ -432,7 +453,7 @@ h3 {
 }
 
 .hero__title {
-  font-size: clamp(3rem, min(16vw, 19vh), 13rem);
+  font-size: clamp(2.75rem, min(16vw, 17.5vh), 13rem);
   line-height: 0.86;
   letter-spacing: -0.01em;
   text-wrap: nowrap;
@@ -452,7 +473,7 @@ h3 {
 
 .hero__lead {
   max-width: 30rem;
-  margin-top: 1.75rem;
+  margin-top: clamp(1rem, 3vh, 1.75rem);
   font-size: clamp(1rem, 1.3vw, 1.2rem);
 }
 
@@ -461,7 +482,7 @@ h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 2rem;
-  margin-top: 2rem;
+  margin-top: clamp(1.25rem, 3.5vh, 2rem);
 }
 
 .hero__scroll {
@@ -569,37 +590,47 @@ h3 {
   background: var(--graphite);
 }
 
-.estrutura__grid {
-  display: grid;
-  gap: 2rem;
-}
-
-figcaption {
-  margin-top: 0.85rem;
-  color: var(--steel);
-  font-size: 0.875rem;
+.estrutura .frame {
+  max-width: 34rem;
+  margin-bottom: 2.5rem;
 }
 
 .estrutura__text p {
-  max-width: 26rem;
-  margin-bottom: 0.75rem;
+  max-width: 30rem;
+  margin-bottom: 1rem;
   font-size: 1.125rem;
 }
 
+/* Telas largas: foto à esquerda, título e texto juntos à direita, centrados na altura da foto. */
 @media (min-width: 56rem) {
-  .estrutura__grid {
-    /* A foto é um quadro de vídeo com pouco foco: fica em tamanho contido para não denunciar. */
-    grid-template-columns: 5fr 1fr 6fr;
-    align-items: end;
+  .estrutura > .wrap {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    column-gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .estrutura > .wrap > h2 {
+    grid-column: 2;
+    align-self: end;
+    margin-bottom: 2rem;
+  }
+
+  .estrutura .frame {
+    grid-area: 1 / 1 / span 2;
+    max-width: none;
+    margin-bottom: 0;
   }
 
   .estrutura__text {
-    grid-column: 3;
-    padding-bottom: 2.5rem;
+    grid-column: 2;
   }
 }
 
 /* Treinos: três painéis em degraus */
+
+.treinos h2 span {
+  display: block;
+}
 
 .treinos__grid {
   display: grid;
@@ -840,8 +871,9 @@ figcaption {
   height: 100%;
   min-height: 22rem;
   border: 0;
-  /* Mapa em tons escuros para não estourar o contraste da página. */
-  filter: grayscale(1) invert(0.92) contrast(0.88);
+  /* Mapa escuro para não estourar o contraste da página. O hue-rotate desfaz a troca de cores do invert:
+     sem ele o pino vermelho da R2 fica cinza, igual aos vizinhos. */
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.75) contrast(0.88);
 }
 
 @media (min-width: 56rem) {
@@ -889,7 +921,7 @@ figcaption {
 /* Rodapé */
 
 .footer {
-  padding-block: 4rem 5.5rem;
+  padding-block: 4rem max(3rem, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   color: var(--steel);
   font-size: 0.95rem;
@@ -907,12 +939,13 @@ figcaption {
 .footer nav,
 .footer__contact {
   display: grid;
-  gap: 0.6rem;
   align-content: start;
   justify-items: start;
+  margin-block: -0.6rem;
 }
 
 .footer a {
+  padding-block: 0.6rem;
   color: var(--white);
   text-decoration: none;
 }
@@ -940,20 +973,16 @@ figcaption {
 
 .wa-float {
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.8rem 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
   background: var(--red);
   color: #fff;
-  font: 600 1rem/1 var(--font-display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  clip-path: var(--chamfer);
+  clip-path: var(--octagon);
   opacity: 0;
   visibility: hidden;
   translate: 0 0.75rem;
@@ -965,7 +994,7 @@ figcaption {
     color 0.25s;
 }
 
-.past-hero .wa-float {
+.past-hero:not(.at-end) .wa-float {
   opacity: 1;
   visibility: visible;
   translate: 0;

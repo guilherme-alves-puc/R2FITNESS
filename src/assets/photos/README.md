@@ -6,7 +6,7 @@ Cada foto entra no site pelo nome do arquivo (jpg, jpeg, png, webp ou avif). Par
 | --- | --- | --- |
 | `hero` | Primeira dobra | Vertical ou quadrada, 1200px+ de largura |
 | `manifesto` | Moldura octogonal do manifesto | Assunto no centro (o recorte é quadrado) |
-| `estrutura` | Seção Estrutura | Horizontal 5:3 |
+| `estrutura` | Seção Estrutura | Quadrada, bem nítida |
 | `treino-musculacao` | Treinos, painel Musculação | Vertical 4:5 |
 | `treino-niveis` | Treinos, painel Para todos os níveis | Vertical 4:5 |
 | `niveis` | Seção "Independente de onde você começa" | Vertical 3:4 |
