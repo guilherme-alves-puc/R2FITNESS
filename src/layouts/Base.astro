@@ -1,0 +1,68 @@
+---
+import { Font, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site } from '../site';
+import '../styles/global.css';
+
+// Canonical, og:url e og:image precisam de URL absoluta: só saem quando `site` está definido no astro.config.
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const hero = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>('../assets/photos/hero.{jpg,jpeg,png,webp,avif}', { eager: true }),
+)[0]?.default;
+const ogImage =
+  Astro.site && hero && new URL((await getImage({ src: hero, width: 1200, format: 'jpg' })).src, Astro.site).href;
+
+const { street, district, city, state } = site.address;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ExerciseGym',
+  name: site.name,
+  description: site.description,
+  telephone: `+${site.whatsappNumber}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${street.replace('nº ', '')} - ${district}`,
+    addressLocality: city,
+    addressRegion: state,
+    addressCountry: 'BR',
+  },
+  ...(canonical && { url: canonical }),
+  ...(ogImage && { image: ogImage }),
+  ...(site.instagramUrl && { sameAs: [site.instagramUrl] }),
+  ...(site.hours && { openingHours: site.hours }),
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#09090B" />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+
+    <!-- Ícone provisório (octógono vermelho) até o arquivo do logo original entrar no projeto. -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23D71920' d='M29 0h42l29 29v42l-29 29H29L0 71V29z'/%3E%3C/svg%3E"
+    />
+
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

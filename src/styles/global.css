@@ -1,0 +1,1086 @@
+/* R2 Fitness: tokens + página única. Cores aproximadas do briefing; trocar pelos valores do logo original quando o arquivo chegar. */
+:root {
+  --black: #09090b;
+  --graphite: #191a1d;
+  --red: #d71920;
+  --white: #f4f4f4;
+  --steel: #a5a7ab;
+  --line: rgb(244 244 244 / 0.14);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  /* Margem lateral do conteúdo, para o que sangra até a borda alinhar com o .wrap em telas largas. */
+  --edge: max(var(--gutter), (100vw - 90rem) / 2);
+  --section: clamp(5rem, 11vw, 10rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  /* O octógono do logo vira o recorte da casa: cantos chanfrados nos botões, moldura inteira na foto-manifesto. */
+  --cut: 0.8rem;
+  --chamfer: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  --octagon: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font: 400 1.0625rem/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+address {
+  font-style: normal;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+}
+
+h3 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), 90rem);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  color: var(--black);
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: 0;
+}
+
+.red {
+  color: var(--red);
+}
+
+/* ---------- Ações ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 1.05em 1.6em;
+  background: var(--red);
+  color: #fff;
+  font: 600 1.0625rem/1 var(--font-display);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: var(--chamfer);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.btn:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* O recorte esconde contorno externo: o foco vai para dentro do botão. */
+.btn:focus-visible,
+.wa-float:focus-visible {
+  outline-offset: -5px;
+}
+
+.btn--lg {
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  padding: 1.1em 1.8em;
+}
+
+.link {
+  display: inline-block;
+  padding-block: 0.6em;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  background:
+    linear-gradient(var(--accent, var(--red)), var(--accent, var(--red))) 0 calc(100% - 0.3em) / 0 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 calc(100% - 0.3em) / 100% 1px no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+
+.link:hover {
+  background-size:
+    100% 2px,
+    100% 1px;
+}
+
+/* ---------- Navegação ---------- */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.25rem var(--edge);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.4s,
+    border-color 0.4s,
+    padding 0.4s var(--ease);
+}
+
+.scrolled .nav {
+  padding-block: 0.7rem;
+  background: rgb(9 9 11 / 0.94);
+  border-color: var(--line);
+}
+
+.nav__logo {
+  text-decoration: none;
+}
+
+.logo {
+  width: auto;
+  height: 2.75rem;
+}
+
+.logo--text {
+  display: block;
+  height: auto;
+  font: 800 1.75rem/1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.nav__links {
+  display: none;
+  gap: clamp(1.25rem, 2.4vw, 2.5rem);
+}
+
+.nav__links a {
+  position: relative;
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--red);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.35s var(--ease);
+}
+
+.nav__links a:hover::after,
+.nav__links a[aria-current]::after {
+  scale: 1 1;
+}
+
+.nav__cta {
+  display: none;
+  padding: 0.85em 1.3em;
+  font-size: 0.95rem;
+}
+
+.nav__toggle {
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 1.15rem/1 var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (min-width: 64rem) {
+  .nav__links {
+    display: flex;
+  }
+
+  .nav__cta {
+    display: inline-flex;
+  }
+
+  .nav > .nav__toggle {
+    display: none;
+  }
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1.25rem var(--gutter) 2rem;
+  border: 0;
+  background: var(--black);
+  color: var(--white);
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.menu[open] {
+  display: flex;
+}
+
+.menu::backdrop {
+  background: var(--black);
+}
+
+.menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu nav {
+  display: flex;
+  flex-direction: column;
+  margin-block: auto;
+}
+
+.menu nav a {
+  padding-block: 0.12em;
+  border-bottom: 1px solid var(--line);
+  font: 800 clamp(2.75rem, 13vw, 4.5rem) / 1.05 var(--font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.menu__foot {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  color: var(--steel);
+  font-size: 0.95rem;
+}
+
+/* ---------- Fotos ---------- */
+
+.frame {
+  aspect-ratio: var(--ar, 4/5);
+  overflow: hidden;
+}
+
+.frame :is(picture, .photo-empty),
+.octa :is(picture, .photo-empty),
+:is(.hero__media, .final__media) :is(picture, .photo-empty) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:is(.frame, .octa, .hero__media, .final__media) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame img {
+  transition: scale 1s var(--ease);
+}
+
+.frame:hover img {
+  scale: 1.05;
+}
+
+/* Vaga sem foto: mostra o nome do arquivo que falta em src/assets/photos. */
+.photo-empty {
+  display: grid !important;
+  place-items: center;
+  background: #222327
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M29.3 1h41.4L99 29.3v41.4L70.7 99H29.3L1 70.7V29.3z' fill='none' stroke='%23a5a7ab' stroke-opacity='.28' stroke-width='.5'/%3E%3C/svg%3E")
+    center / min(62%, 22rem) no-repeat;
+  color: var(--steel);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.hero__media,
+.final__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(9 9 11 / 0.6) 0%, rgb(9 9 11 / 0.1) 30%, rgb(9 9 11 / 0.9) 100%),
+    linear-gradient(90deg, rgb(9 9 11 / 0.55), transparent 65%);
+}
+
+/* A foto do salão é vertical: no desktop ela fica à direita, perto do tamanho nativo, e se dissolve no preto à esquerda. */
+@media (min-width: 56rem) {
+  .hero__media {
+    left: 36%;
+    mask-image: linear-gradient(90deg, transparent, #000 40%);
+  }
+
+  .hero__media img {
+    object-position: center 65%;
+  }
+}
+
+.hero__media .photo-empty {
+  place-items: start end;
+  padding: 6.5rem var(--edge);
+  background-position: 85% 45%;
+}
+
+.hero__content {
+  padding-block: 7rem clamp(2.5rem, 7vh, 5rem);
+}
+
+.hero__eyebrow {
+  margin-bottom: 1.25rem;
+  font: 600 clamp(0.95rem, 1.4vw, 1.15rem) / 1 var(--font-display);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  font-size: clamp(3rem, min(16vw, 19vh), 13rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-wrap: nowrap;
+}
+
+/* Máscara da entrada linha a linha; o padding dá folga para acentos e cedilha não serem cortados. */
+.hero__title .line {
+  display: block;
+  margin-block: -0.14em -0.08em;
+  padding-block: 0.14em 0.08em;
+  overflow: clip;
+}
+
+.hero__title .line > span {
+  display: block;
+}
+
+.hero__lead {
+  max-width: 30rem;
+  margin-top: 1.75rem;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  margin-top: 2rem;
+}
+
+.hero__scroll {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 0;
+  width: 2.75rem;
+  height: 6rem;
+  overflow: hidden;
+}
+
+.hero__scroll::before,
+.hero__scroll::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: var(--line);
+}
+
+.hero__scroll::after {
+  width: 2px;
+  height: 40%;
+  margin-left: -0.5px;
+  background: var(--red);
+}
+
+/* ---------- Manifesto ---------- */
+
+.statement {
+  padding-block: var(--section);
+  background: var(--white);
+  color: var(--black);
+}
+
+.statement :focus-visible {
+  outline-color: var(--black);
+}
+
+.statement__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.statement__title {
+  font-size: clamp(2.75rem, 7.4vw, 7.5rem);
+}
+
+.outline {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 0.018em var(--black);
+}
+
+.statement__text {
+  max-width: 32rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--red);
+  font-size: 1.125rem;
+}
+
+/* A moldura octogonal vermelha do logo, usada uma única vez como janela para a academia. */
+.octa {
+  width: min(80%, 26rem);
+  margin-left: auto;
+  padding: 0.5rem;
+  aspect-ratio: 1;
+  background: var(--red);
+  clip-path: var(--octagon);
+}
+
+.octa > * {
+  clip-path: var(--octagon);
+}
+
+@media (min-width: 56rem) {
+  .statement__grid {
+    grid-template-columns: 7fr 4fr;
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .octa {
+    grid-area: 1 / 2 / span 2;
+    width: 100%;
+  }
+}
+
+/* ---------- Seções ---------- */
+
+.section {
+  padding-block: var(--section);
+}
+
+.section > .wrap > h2 {
+  max-width: 11em;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+/* Estrutura */
+
+.estrutura {
+  background: var(--graphite);
+}
+
+.estrutura__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+figcaption {
+  margin-top: 0.85rem;
+  color: var(--steel);
+  font-size: 0.875rem;
+}
+
+.estrutura__text p {
+  max-width: 26rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+}
+
+@media (min-width: 56rem) {
+  .estrutura__grid {
+    /* A foto é um quadro de vídeo com pouco foco: fica em tamanho contido para não denunciar. */
+    grid-template-columns: 5fr 1fr 6fr;
+    align-items: end;
+  }
+
+  .estrutura__text {
+    grid-column: 3;
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Treinos: três painéis em degraus */
+
+.treinos__grid {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.treinos__grid article {
+  max-width: 32rem;
+}
+
+.treinos__grid h3 {
+  margin-top: 1.5rem;
+}
+
+.treinos__grid p {
+  max-width: 26rem;
+  margin-block: 0.75rem 0.5rem;
+  color: var(--steel);
+}
+
+/* As fotos têm 640px de largura: os três painéis entram cedo (tablet) para nenhuma delas ser esticada. */
+@media (min-width: 48rem) {
+  .treinos__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .treinos__grid article:nth-child(2) {
+    margin-top: 5rem;
+  }
+
+  .treinos__grid article:nth-child(3) {
+    margin-top: 10rem;
+  }
+}
+
+/* Sem foto, o painel vira um bloco vermelho tipográfico (hoje: aulas coletivas). */
+.treinos__grid article:has(.photo-empty) {
+  --accent: var(--black);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--red);
+  color: #fff;
+  clip-path: polygon(2rem 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%, 0 2rem);
+}
+
+.treinos__grid article:has(.photo-empty) .frame {
+  display: none;
+}
+
+.treinos__grid article:has(.photo-empty) h3 {
+  margin: 0 0 4rem;
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  line-height: 0.9;
+}
+
+.treinos__grid article:has(.photo-empty) p {
+  margin-top: auto;
+  color: inherit;
+}
+
+.treinos__grid article:has(.photo-empty) .link {
+  align-self: start;
+}
+
+@media (min-width: 48rem) {
+  .treinos__grid article:has(.photo-empty) {
+    aspect-ratio: 4/5;
+  }
+}
+
+/* Níveis: texto e retrato lado a lado, a foto sangra até a borda */
+
+.niveis {
+  display: grid;
+  background: var(--graphite);
+}
+
+.niveis__content {
+  align-self: center;
+  padding: var(--section) var(--edge);
+}
+
+.niveis h2 {
+  max-width: 6.4em;
+}
+
+.niveis p {
+  max-width: 30rem;
+  margin-block: 1.5rem 1rem;
+  font-size: 1.125rem;
+}
+
+.niveis__photo {
+  --ar: 4/5;
+  max-height: 38rem;
+}
+
+@media (min-width: 56rem) {
+  .niveis {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .niveis__content {
+    padding-right: var(--gutter);
+  }
+
+  .niveis__photo {
+    max-height: none;
+    aspect-ratio: auto;
+    min-height: 46rem;
+  }
+}
+
+/* Resultados */
+
+.resultados__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* No celular o texto vem antes, para não empilhar esta foto logo abaixo da foto da seção anterior. */
+.resultados__grid .frame {
+  order: 1;
+}
+
+.resultados__text p {
+  max-width: 28rem;
+  margin-block: 1.5rem 0.75rem;
+  font-size: 1.125rem;
+  color: var(--steel);
+}
+
+.resultados__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+
+@media (min-width: 56rem) {
+  .resultados__grid {
+    grid-template-columns: 6fr 1fr 5fr;
+    align-items: end;
+  }
+
+  .resultados__grid .frame {
+    order: 0;
+  }
+
+  .resultados__text {
+    grid-column: 3;
+  }
+}
+
+/* Convênios */
+
+.parceiros {
+  padding-block: 2.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.parceiros .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+
+.parceiros h2 {
+  color: var(--steel);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.parceiros ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 800 clamp(1.5rem, 3vw, 2.25rem) / 1 var(--font-display);
+  text-transform: uppercase;
+}
+
+/* Localização */
+
+.local {
+  display: grid;
+  background: var(--graphite);
+}
+
+.local__info {
+  display: grid;
+  gap: 1.75rem;
+  align-content: center;
+  justify-items: start;
+  padding: var(--section) var(--gutter);
+}
+
+.local h2 {
+  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+}
+
+.local address {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.local address strong {
+  font: 800 1.6rem/1.4 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.local__hours {
+  color: var(--steel);
+  font-size: 0.95rem;
+}
+
+.local__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+}
+
+.local__map {
+  order: 2;
+  min-height: 22rem;
+}
+
+.local__map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 22rem;
+  border: 0;
+  /* Mapa em tons escuros para não estourar o contraste da página. */
+  filter: grayscale(1) invert(0.92) contrast(0.88);
+}
+
+@media (min-width: 56rem) {
+  .local {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .local__map {
+    order: 0;
+    min-height: 40rem;
+  }
+}
+
+/* Chamada final */
+
+.final {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(7rem, 16vw, 14rem);
+  overflow: clip;
+}
+
+.final h2 {
+  max-width: 5.4em;
+  font-size: clamp(3.5rem, 12.5vw, 12rem);
+  line-height: 0.86;
+}
+
+.final p {
+  max-width: 28rem;
+  margin-block: 2rem 2.25rem;
+  color: var(--steel);
+  font-size: 1.125rem;
+}
+
+.final__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--black), transparent 30%, transparent 70%, var(--black)),
+    linear-gradient(90deg, rgb(9 9 11 / 0.92), rgb(9 9 11 / 0.55));
+}
+
+/* Rodapé */
+
+.footer {
+  padding-block: 4rem 5.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--steel);
+  font-size: 0.95rem;
+}
+
+.footer__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.footer .logo {
+  margin-bottom: 1rem;
+}
+
+.footer nav,
+.footer__contact {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  justify-items: start;
+}
+
+.footer a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 0.3em;
+}
+
+.footer__legal {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 56rem) {
+  .footer__grid {
+    grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+  }
+}
+
+/* WhatsApp fixo: só aparece depois do hero, para não competir com o CTA principal. */
+
+.wa-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.1rem;
+  background: var(--red);
+  color: #fff;
+  font: 600 1rem/1 var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: var(--chamfer);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 0.75rem;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s,
+    translate 0.3s var(--ease),
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.past-hero .wa-float {
+  opacity: 1;
+  visibility: visible;
+  translate: 0;
+}
+
+.wa-float:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ---------- Movimento ---------- */
+
+@keyframes line-up {
+  from {
+    translate: 0 130%;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.08;
+  }
+}
+
+@keyframes scroll-cue {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 250%;
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 -4%;
+  }
+  to {
+    translate: 0 4%;
+  }
+}
+
+@keyframes hero-drift {
+  to {
+    translate: 0 12%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Um momento orquestrado: a abertura do hero. */
+  .hero__title .line > span {
+    animation: line-up 1s var(--ease) both;
+    animation-delay: calc(var(--i) * 110ms + 200ms);
+  }
+
+  .hero__eyebrow,
+  .hero__lead,
+  .hero__actions {
+    animation: fade-up 0.9s var(--ease) 0.75s both;
+  }
+
+  .hero__eyebrow {
+    animation-delay: 0.1s;
+  }
+
+  .hero__media :is(img, .photo-empty) {
+    animation: settle 2.4s var(--ease) both;
+  }
+
+  .hero__scroll::after {
+    animation: scroll-cue 2.2s var(--ease) infinite;
+  }
+
+  .menu[open] nav a {
+    animation: fade-up 0.5s var(--ease) both;
+    animation-delay: calc(var(--i) * 50ms + 60ms);
+  }
+
+  /* Movimento ligado à rolagem, nativo do navegador; onde não há suporte, a página simplesmente fica parada. */
+  @supports (animation-timeline: view()) {
+    .hero__media {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .rise {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+
+    .frame img {
+      scale: 1.12;
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    .frame:hover img {
+      scale: 1.17;
+    }
+
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

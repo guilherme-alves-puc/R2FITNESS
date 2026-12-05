@@ -1,0 +1,299 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Photo from '../components/Photo.astro';
+import { site, whatsapp, mapsEmbedUrl, mapsDirectionsUrl } from '../site';
+
+const { street, district, city, state } = site.address;
+
+const treinos = [
+  {
+    photo: 'treino-musculacao',
+    alt: 'Aluno treinando na cadeira extensora da R2 Fitness',
+    title: 'Musculação',
+    text: 'A base de tudo. Ganhe força, defina metas e acompanhe sua evolução treino após treino.',
+    message: 'Olá! Conheci a R2 Fitness pelo site e quero saber mais sobre a musculação.',
+  },
+  {
+    photo: 'treino-coletivas',
+    alt: 'Turma em aula coletiva na R2 Fitness',
+    title: 'Aulas coletivas',
+    text: 'A energia do grupo puxa você para a frente. As aulas e os horários da semana, a equipe passa pelo WhatsApp.',
+    message: 'Olá! Conheci a R2 Fitness pelo site e quero saber quais aulas coletivas e horários estão disponíveis.',
+  },
+  {
+    photo: 'treino-niveis',
+    alt: 'Aluna faz agachamento na barra guiada, acompanhada de perto, na R2 Fitness',
+    title: 'Para todos os níveis',
+    text: 'Primeiro treino ou anos de academia: você começa de onde está e avança no seu ritmo.',
+    message: 'Olá! Conheci a R2 Fitness pelo site. Estou começando e quero saber como funciona o treino para o meu nível.',
+  },
+];
+
+const waIcon =
+  'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
+---
+
+<Base>
+  <a class="skip" href="#academia">Pular para o conteúdo</a>
+
+  <header class="nav">
+    <a class="nav__logo" href="#topo" aria-label={`${site.name}: voltar ao início`}><Logo /></a>
+    <nav class="nav__links" aria-label="Principal">
+      {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <a class="btn nav__cta" href={whatsapp()} target="_blank" rel="noopener">Quero conhecer a R2</a>
+    <button class="nav__toggle" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu">Menu</button>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu__top">
+      <Logo />
+      <form method="dialog"><button class="nav__toggle">Fechar</button></form>
+    </div>
+    <nav aria-label="Menu principal">
+      {site.nav.map((item, i) => <a href={item.href} style={`--i:${i}`}>{item.label}</a>)}
+    </nav>
+    <div class="menu__foot">
+      <a class="btn" href={whatsapp()} target="_blank" rel="noopener">Quero conhecer a R2</a>
+      <p>{street}<br />{district}, {city}, {state}</p>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="hero" id="topo">
+      <div class="hero__media">
+        <Photo name="hero" alt="Salão da R2 Fitness: teto vermelho riscado por linhas de LED, equipamentos vermelhos e alunos treinando" eager />
+      </div>
+      <div class="hero__content wrap">
+        <p class="hero__eyebrow">R2 Fitness • Pedra de Guaratiba</p>
+        <h1 class="hero__title">
+          <span class="line" style="--i:0"><span>Seu próximo</span></span>
+          <span class="line" style="--i:1"><span>nível começa</span></span>
+          <span class="line" style="--i:2"><span class="red">aqui.</span></span>
+        </h1>
+        <p class="hero__lead">
+          Treine com propósito, evolua no seu ritmo e construa uma versão mais forte de você.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href={whatsapp()} target="_blank" rel="noopener">Quero conhecer a R2</a>
+          <a class="link" href="#estrutura">Explorar a academia</a>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#academia"><span class="sr-only">Rolar para a próxima seção</span></a>
+    </section>
+
+    <section class="statement" id="academia">
+      <div class="wrap statement__grid">
+        <h2 class="statement__title rise">
+          <span class="outline">Força não é apenas o que você constrói.</span>
+          É o que você se torna.
+        </h2>
+        <figure class="octa">
+          <Photo name="manifesto" alt="Aluno fazendo remada em um equipamento vermelho da R2 Fitness" sizes="(min-width: 900px) 34vw, 80vw" />
+        </figure>
+        <p class="statement__text">
+          Na R2 Fitness, cada treino é uma oportunidade de evoluir. Um ambiente preparado para receber diferentes
+          objetivos, respeitar diferentes níveis e transformar dedicação em progresso.
+        </p>
+      </div>
+    </section>
+
+    <section class="estrutura section" id="estrutura">
+      <div class="wrap">
+        <h2 class="rise">Um espaço feito para sua evolução.</h2>
+        <div class="estrutura__grid">
+          <figure>
+            <div class="frame" style="--ar:5/3">
+              <Photo
+                name="estrutura"
+                alt="Letreiro octogonal da R2 Fitness aceso na parede, sob luminárias de LED em forma de octógono"
+                sizes="(min-width: 56rem) 40vw, 100vw"
+              />
+            </div>
+            <figcaption>O octógono da marca, no teto e na parede.</figcaption>
+          </figure>
+          <div class="estrutura__text">
+            <p>A luz geométrica, o vermelho dos equipamentos, o ritmo de quem treina: a R2 tem uma cara só dela.</p>
+            <a class="link" href={whatsapp()} target="_blank" rel="noopener">Quero conhecer a R2</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="treinos section" id="treinos">
+      <div class="wrap">
+        <h2 class="rise">Seu objetivo. Seu ritmo. Sua evolução.</h2>
+        <div class="treinos__grid">
+          {
+            treinos.map((item) => (
+              <article>
+                <div class="frame" style="--ar:4/5">
+                  <Photo name={item.photo} alt={item.alt} sizes="(min-width: 900px) 30vw, 100vw" />
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <a class="link" href={whatsapp(item.message)} target="_blank" rel="noopener">
+                  Falar com a equipe<span class="sr-only"> sobre {item.title.toLowerCase()}</span>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="niveis" id="niveis">
+      <div class="niveis__content">
+        <h2 class="rise">Independente de onde você começa.</h2>
+        <p>
+          Existe espaço para sua evolução. Comece no seu ritmo, descubra seu potencial e construa consistência a cada
+          treino.
+        </p>
+        <a class="link" href={whatsapp()} target="_blank" rel="noopener">Fale com a R2</a>
+      </div>
+      <div class="niveis__photo frame">
+        <Photo
+          name="niveis"
+          alt="Aluna de cabelos grisalhos treinando na polia alta da R2 Fitness, com outros alunos ao fundo"
+          sizes="(min-width: 56rem) 42vw, 100vw"
+        />
+      </div>
+    </section>
+
+    <section class="resultados section" id="resultados">
+      <div class="wrap resultados__grid">
+        <div class="frame" style="--ar:1/1">
+          <Photo
+            name="comunidade"
+            alt="Duas pessoas sorrindo, de camisa da R2 Fitness, em frente aos equipamentos da academia"
+            sizes="(min-width: 56rem) 44vw, 100vw"
+          />
+        </div>
+        <div class="resultados__text">
+          <h2 class="rise">Resultados que contam histórias.</h2>
+          <p>Cada história aqui começou com um primeiro treino. A próxima pode ser a sua.</p>
+          <div class="resultados__actions">
+            <a class="link" href={whatsapp()} target="_blank" rel="noopener">Quero conhecer a R2</a>
+            {
+              site.instagramUrl && (
+                <a class="link" href={site.instagramUrl} target="_blank" rel="noopener">
+                  Seguir a R2 no Instagram
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {
+      site.partnersConfirmed && (
+        <section class="parceiros" aria-labelledby="parceiros-titulo">
+          <div class="wrap">
+            <h2 id="parceiros-titulo">Mais formas de treinar na R2.</h2>
+            <ul>
+              {site.partners.map((partner) => (
+                <li>{partner}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="local" id="localizacao">
+      <div class="local__map">
+        <iframe src={mapsEmbedUrl} title={`Mapa: ${site.name}, ${street}, ${district}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="local__info">
+        <h2 class="rise">Seu próximo treino está mais perto do que você imagina.</h2>
+        <address>
+          <strong>{site.name}</strong><br />
+          {street}<br />
+          {district}<br />
+          {city}, {state}
+        </address>
+        <p class="local__hours">
+          {site.hours || <>Horários de funcionamento: <a href={whatsapp('Olá! Conheci a R2 Fitness pelo site. Qual é o horário de funcionamento?')} target="_blank" rel="noopener">confirme pelo WhatsApp</a>.</>}
+        </p>
+        <div class="local__actions">
+          <a class="btn" href={mapsDirectionsUrl} target="_blank" rel="noopener">Traçar rota</a>
+          <a class="link" href={whatsapp()} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a>
+          {site.instagramUrl && <a class="link" href={site.instagramUrl} target="_blank" rel="noopener">Instagram</a>}
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="final__media"><Photo name="final" alt="" /></div>
+      <div class="wrap">
+        <h2 class="rise">Chegou a hora de ir além.</h2>
+        <p>Conheça a R2 Fitness e descubra um novo jeito de construir sua evolução.</p>
+        <a class="btn btn--lg" href={whatsapp()} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d={waIcon}></path></svg>
+          Fale com a R2
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <Logo />
+        <p>Força, saúde e qualidade de vida.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+      <address>
+        {street}<br />
+        {district}<br />
+        {city}, {state}
+      </address>
+      <div class="footer__contact">
+        <a href={whatsapp()} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a>
+        {site.instagramUrl && <a href={site.instagramUrl} target="_blank" rel="noopener">Instagram</a>}
+      </div>
+    </div>
+    <p class="wrap footer__legal">© {new Date().getFullYear()} {site.name}. Todos os direitos reservados.</p>
+  </footer>
+
+  <a class="wa-float" href={whatsapp()} target="_blank" rel="noopener" aria-label="Falar com a R2 no WhatsApp">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d={waIcon}></path></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    const root = document.documentElement;
+    const onScroll = () => {
+      root.classList.toggle('scrolled', scrollY > 40);
+      root.classList.toggle('past-hero', scrollY > innerHeight * 0.7);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const menu = document.querySelector<HTMLDialogElement>('#menu')!;
+    document.querySelector('[data-menu-open]')!.addEventListener('click', () => menu.showModal());
+    menu.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) menu.close();
+    });
+
+    // Marca no menu a seção que está no meio da tela.
+    const links = document.querySelectorAll<HTMLAnchorElement>('.nav__links a');
+    const spy = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const link of links) {
+            if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          }
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    document.querySelectorAll('main section[id]').forEach((section) => spy.observe(section));
+  </script>
+</Base>
